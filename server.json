@@ -1,0 +1,37 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.useago/ago",
+  "title": "AGO",
+  "description": "Manage your AGO customer support AI agents: knowledge base, conversations, tickets and analytics.",
+  "websiteUrl": "https://www.useago.com/mcp/",
+  "repository": {
+    "url": "https://github.com/useago/ago-mcp-server",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "icons": [
+    {
+      "src": "https://www.useago.com/design/logo-mark.svg",
+      "mimeType": "image/svg+xml",
+      "theme": "light"
+    },
+    {
+      "src": "https://www.useago.com/design/logo-mark-white.svg",
+      "mimeType": "image/svg+xml",
+      "theme": "dark"
+    },
+    {
+      "src": "https://www.useago.com/apple-touch-icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "180x180"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.useago.com/mcp"
+    }
+  ]
+}
