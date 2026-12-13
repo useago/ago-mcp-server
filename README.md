@@ -62,12 +62,24 @@ Each tool needs a permission granted at sign in, so the list your assistant sees
 
 The [tool reference](https://ago.mintlify.app/api/mcp-tool-api) lists them all with their permissions.
 
+### What the tools can change
+
+Beyond reading, and only with the permissions granted at sign in, the tools can:
+
+- **Delete** documents, knowledge sources, agents, tools, prompt templates, workflows, apps, simulation data, tasks and CRM records
+- **Publish** an agent's draft or settings, which changes the answers end users get right away; workflows; and apps or static sites, which go live on the public web
+- **Send and run**: run workflows and agent tests, whose steps can call the systems connected to your workspace and send messages; comment on tasks and notify team members
+- **Change access**: create users in the workspace, and grant or revoke their permissions
+
+The server cannot make payments. Tools that change or delete data are flagged as destructive, so clients such as Claude ask for your approval before running them.
+
 ## Security
 
 - Only an admin of the workspace can approve a connection, and they choose its permissions
 - Every connection is listed in AGO under Studio, Monitoring, OAuth connections, where an admin can revoke it
 - `mcp.useago.com` accepts only the access tokens AGO issues at sign in. API keys and browser sessions are refused there
-- A change to an agent stays in its draft until it is published
+- An agent's changes can be prepared in its draft and tested before they are published, but tools with write permission on agents can also change the live agent directly
+- Document and prompt edits are versioned and can be restored in AGO
 
 Sign in follows the MCP authorization specification: OAuth 2.1 with PKCE, client ID metadata documents and protected resource metadata. Details in [OAuth sign in](https://ago.mintlify.app/api/mcp-oauth).
 
